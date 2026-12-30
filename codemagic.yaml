@@ -1,0 +1,29 @@
+workflows:
+  dmor-control-android:
+    name: DMOR CONTROL — Android Debug APK
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      flutter: stable
+    scripts:
+      - name: Generate Android project and install branded icon
+        script: bash tool/prepare_android.sh
+      - name: Resolve Flutter dependencies
+        script: flutter pub get
+      - name: Check formatting
+        script: dart format lib test
+      - name: Analyze Dart code
+        script: flutter analyze
+      - name: Run widget tests
+        script: flutter test --reporter expanded
+      - name: Build debug APK
+        script: |
+          if [ -n "${SUPABASE_URL:-}" ] && [ -n "${SUPABASE_PUBLISHABLE_KEY:-}" ]; then
+            flutter build apk --debug \
+              --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+              --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY"
+          else
+            flutter build apk --debug
+          fi
+    artifacts:
+      - build/app/outputs/flutter-apk/app-debug.apk
