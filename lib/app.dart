@@ -21,16 +21,20 @@ class DmorControlApp extends StatelessWidget {
     return MaterialApp(
       title: 'DMOR CONTROL',
       debugShowCheckedModeBanner: false,
+
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.system,
+
       supportedLocales: AppStrings.supportedLocales,
+
       localizationsDelegates: const [
         AppStringsDelegate(),
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
+
       localeResolutionCallback: (locale, supportedLocales) {
         if (locale != null) {
           for (final supported in supportedLocales) {
@@ -39,8 +43,10 @@ class DmorControlApp extends StatelessWidget {
             }
           }
         }
+
         return const Locale('ar');
       },
+
       home: supabaseConfigured
           ? const AuthGate()
           : SetupScreen(error: configurationError),
